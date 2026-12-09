@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lucca Ecclissi — 3D Flight | Fly through the projects</title>
+  <meta name="description" content="An interactive 3D version of Lucca Ecclissi's portfolio: scroll and a small bird flies past each project, from Pertin and Hipercombo to IoT and cloud platforms.">
+  <meta name="author" content="Lucca Antonio Moreira Ecclissi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://luclissi.github.io/luclissi/flight.html">
+  <meta name="theme-color" content="#1d2b64">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luclissi.github.io/luclissi/flight.html">
+  <meta property="og:title" content="Lucca Ecclissi — 3D Flight">
+  <meta property="og:description" content="Scroll and fly past every project, in 3D.">
+  <meta property="og:image" content="https://luclissi.github.io/luclissi/assets/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Lucca Ecclissi — Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lucca Ecclissi — 3D Flight">
+  <meta name="twitter:description" content="Scroll and fly past every project, in 3D.">
+  <meta name="twitter:image" content="https://luclissi.github.io/luclissi/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate icon" href="assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500..800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/flight.css">
+
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Lucca Ecclissi — 3D Flight",
+    "url": "https://luclissi.github.io/luclissi/flight.html",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Lucca Antonio Moreira Ecclissi",
+      "alternateName": "Lucca Ecclissi",
+      "jobTitle": "Software Developer",
+      "sameAs": ["https://www.linkedin.com/in/luclissi/", "https://github.com/luclissi/"]
+    }
+  }
+  </script>
+</head>
+<body class="flight is-loading">
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" role="status">
+    <div class="loader__bird" aria-hidden="true">
+      <svg viewBox="0 0 64 32" width="64" height="32"><path d="M2 18 Q16 2 32 16 Q48 2 62 18 Q48 10 32 22 Q16 10 2 18Z" fill="currentColor"/></svg>
+    </div>
+    <p class="loader__label" data-i18n="loading">preparing the flight…</p>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- Fallback (no WebGL / CDN blocked) -->
+  <div class="fallback" id="fallback" hidden>
+    <h1 data-i18n="fallbackTitle">This flight needs WebGL</h1>
+    <p data-i18n="fallbackText">Your browser couldn't start the 3D scene. The same projects are waiting in the other versions:</p>
+    <nav>
+      <a href="modern.html" data-i18n="viewModern">Modern</a>
+      <a href="index.html" data-i18n="viewRetro">Retro</a>
+    </nav>
+  </div>
+  <noscript>
+    <div class="fallback">
+      <h1>This flight needs JavaScript</h1>
+      <nav><a href="modern.html">Modern version</a><a href="index.html">Retro version</a></nav>
+    </div>
+  </noscript>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a href="index.html" class="topbar__logo" aria-label="Lucca Ecclissi — home">LE<span>.</span></a>
+    <div class="topbar__right">
+      <span class="topbar__counter" id="counter" aria-hidden="true">00 / 10</span>
+      <button class="chip" id="langToggle" type="button" aria-label="Switch language">PT</button>
+      <a class="chip" href="modern.html" data-i18n="viewModern">Modern</a>
+      <a class="chip chip--retro" href="index.html" data-i18n="viewRetro">Retro</a>
+    </div>
+  </header>
+
+  <!-- Intro -->
+  <section class="intro" id="intro" aria-labelledby="introTitle">
+    <p class="intro__kicker" data-i18n="introKicker">Lucca Ecclissi · Software Developer</p>
+    <h1 class="intro__title" id="introTitle">
+      <span data-i18n="introTitle1">A flight through the</span>
+      <em data-i18n="introTitle2">projects I helped build</em>
+    </h1>
+    <p class="intro__sub" data-i18n="introSub">Personal products and client work, island by island.</p>
+  </section>
+
+  <!-- Project card -->
+  <aside class="pcard" id="pcard" aria-live="polite">
+    <div class="pcard__inner">
+      <div class="pcard__meta">
+        <span class="pcard__index" id="pcIndex">01</span>
+        <span class="pcard__kind" id="pcKind"></span>
+      </div>
+      <h2 class="pcard__title" id="pcTitle"></h2>
+      <p class="pcard__desc" id="pcDesc"></p>
+      <ul class="pcard__tags" id="pcTags"></ul>
+      <a class="pcard__link" id="pcLink" href="#" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </aside>
+
+  <!-- Outro / contact -->
+  <section class="outro" id="outro" aria-labelledby="outroTitle">
+    <p class="outro__kicker" data-i18n="outroKicker">End of the flight — for now</p>
+    <h2 class="outro__title" id="outroTitle" data-i18n="outroTitle">Let's build the next island together?</h2>
+    <div class="outro__actions">
+      <a class="btn btn--fill" href="https://www.linkedin.com/in/luclissi/" target="_blank" rel="noopener" data-i18n="outroLinkedin">Connect on LinkedIn ↗</a>
+      <a class="btn btn--ghost" href="https://github.com/luclissi/" target="_blank" rel="noopener" data-i18n="outroGithub">Follow on GitHub ↗</a>
+    </div>
+    <button class="outro__again" id="flyAgain" type="button" data-i18n="flyAgain">↺ Fly again</button>
+  </section>
+
+  <!-- Progress rail -->
+  <nav class="rail" id="rail" aria-label="Flight stops"></nav>
+
+  <!-- Hint + next button -->
+  <div class="hint" id="hint">
+    <span class="hint__mouse" aria-hidden="true"><i></i></span>
+    <span data-i18n="hint">scroll or press ↓ to fly</span>
+  </div>
+  <button class="next" id="nextBtn" type="button" aria-label="Next stop">
+    <span aria-hidden="true">↓</span>
+  </button>
+
+  <!-- Scroll track: drives the flight -->
+  <div class="track" id="track" aria-hidden="true"></div>
+
+  <script>
+    // Show the fallback if the 3D module never starts (no module support, CDN blocked, WebGL off).
+    window.__flightFail = function () {
+      var f = document.getElementById("fallback");
+      if (f) f.hidden = false;
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("is-fallback");
+    };
+    setTimeout(function () { if (!window.__flightReady) window.__flightFail(); }, 15000);
+  </script>
+  <script nomodule>window.__flightFail();</script>
+  <script type="module" src="js/flight.js" onerror="window.__flightFail()"></script>
+</body>
+</html>
