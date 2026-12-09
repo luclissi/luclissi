@@ -289,6 +289,18 @@ function init() {
     railBtns.push(b);
   }
 
+  // Long single words (e.g. "Posicionamento") can be wider than the card in the
+  // display font: shrink the title only as much as needed so no word gets cut.
+  function fitTitle() {
+    const t = $("pcTitle");
+    t.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(t).fontSize);
+    while (t.scrollWidth > t.clientWidth + 1 && size > 16) {
+      size -= 1;
+      t.style.fontSize = size + "px";
+    }
+  }
+
   function renderCard(k) {
     const p = PROJECTS[k - 1];
     if (!p) return;
@@ -299,6 +311,7 @@ function init() {
     kind.textContent = p.kind === "personal" ? d.kindPersonal : d.kindClient;
     kind.classList.toggle("is-personal", p.kind === "personal");
     $("pcTitle").textContent = p.title[lang];
+    fitTitle();
     $("pcDesc").textContent = p.desc[lang];
     $("pcTags").innerHTML = "";
     p.tags.forEach((t) => { const li = document.createElement("li"); li.textContent = t; $("pcTags").appendChild(li); });
@@ -376,8 +389,10 @@ function init() {
     camera.fov = W / H < 0.8 ? 68 : 55;
     camera.updateProjectionMatrix();
     layoutTrack();
+    if (shownCard > 0) fitTitle();
   }
   addEventListener("resize", resize);
+  document.fonts.ready.then(() => { if (shownCard > 0) fitTitle(); });
   resize();
 
   /* ---------- frame loop ---------- */
