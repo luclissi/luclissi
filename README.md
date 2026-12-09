@@ -1,13 +1,44 @@
-# Hello there  👋
+<div align="center">
 
+# Hello there :wave: · Olá! :wave:
 
-- 🧑 [Profile](https://luclissi.github.io/luclissi/)
-- 🔭 Software Developer
-- 🌱 Always Studying
+**[:us: English](#us-english) · [:brazil: Português](#brazil-português)**
 
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-luclissi.github.io-ff4fd8?style=for-the-badge&logo=githubpages&logoColor=white)](https://luclissi.github.io/luclissi/)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-luclissi-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/luclissi/)
+
+</div>
+
+---
+
+## :us: English
+
+I'm **Lucca Ecclissi**, a software developer building web, cloud and IoT systems since 2016, mostly with **Node.js, Golang, React and AWS**.
+
+- :telescope: Software developer at Lumminy, delivering products for small and medium-sized companies
+- :seedling: Always studying, currently AI & Cybersecurity applied to business
+- :speech_balloon: Best way to reach me: [LinkedIn](https://www.linkedin.com/in/luclissi/)
+
+**Portfolio, three ways:**
+[:joystick: Retro](https://luclissi.github.io/luclissi/) · [:sparkles: Modern](https://luclissi.github.io/luclissi/modern.html) · [:airplane: 3D Flight](https://luclissi.github.io/luclissi/flight.html)
+
+---
+
+## :brazil: Português
+
+Sou o **Lucca Ecclissi**, desenvolvedor de software criando sistemas web, cloud e IoT desde 2016, principalmente com **Node.js, Golang, React e AWS**.
+
+- :telescope: Desenvolvedor na Lumminy, entregando produtos para pequenas e médias empresas
+- :seedling: Sempre estudando, agora IA e Cibersegurança aplicadas a negócios
+- :speech_balloon: Melhor forma de falar comigo: [LinkedIn](https://www.linkedin.com/in/luclissi/)
+
+**Portfólio, em três versões:**
+[:joystick: Retrô](https://luclissi.github.io/luclissi/) · [:sparkles: Moderno](https://luclissi.github.io/luclissi/modern.html) · [:airplane: Voo 3D](https://luclissi.github.io/luclissi/flight.html)
+
+---
 
 <details>
-  <summary><b>:computer: &nbsp;Main tech knowledge</b></summary>
+  <summary><b>:computer: &nbsp;Main tech knowledge · Principais tecnologias</b></summary>
   <br/>
 
 ![GOLANG](https://img.shields.io/badge/GOLANG-%23007ACC.svg?&style=flat&logo=go&logoColor=white)&nbsp;
@@ -37,28 +68,10 @@
 ![Clean Architecture](https://img.shields.io/badge/CLEAN%20ARCHITECTURE-6DB33F.svg?&style=flat&logoColor=white)&nbsp;
 ![SCRUM](https://img.shields.io/badge/SCRUM-6DB33F.svg?&style=flat&logo=ddd&logoColor=white)&nbsp;
 
-<!-- 
-Java, JSF, Angular, JPA 
-Flutter, GetX,
-GitHub, GitLab, Docker
-VSCode, Eclipse
-HTML, CSS, JavaScript, TypeScript.
-postgresql, pgadmin, mysql, sqlite.
-clean architecture
-linux
--->
 </details>
 
-<!-- 
-nestjs, nodejs, redis, nginx,
-rest, graphql
-aws, mariadb, mongodb, 
-Kubernates, github actions
-python, c, cpp, arduino
--->
-
 <details>
-  <summary><b>:brain: &nbsp;Other knowledge, always learning</b></summary>
+  <summary><b>:brain: &nbsp;Other knowledge, always learning · Outros conhecimentos, sempre aprendendo</b></summary>
   <br/>
 
 ![Firebase](https://img.shields.io/badge/FIREBASE-FFCA28.svg?&style=flat&logo=firebase&logoColor=black)&nbsp;
@@ -78,5 +91,3 @@ python, c, cpp, arduino
 ![JSP](https://img.shields.io/badge/JSP-323330.svg?&style=flat&logo=eclipse&logoColor=white)&nbsp;
 
 </details>
-
-</div>
