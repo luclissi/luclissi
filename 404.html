@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page not found | Lucca Ecclissi</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/luclissi/assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1.4rem; text-align: center; padding: 2rem;
+      background: repeating-linear-gradient(0deg, #1a0b2e 0 3px, #241442 3px 6px);
+      color: #fdf6ff; font-family: "VT323", monospace; font-size: 1.3rem;
+    }
+    h1 { font-family: "Press Start 2P", monospace; font-size: clamp(2rem, 10vw, 4.5rem); color: #ff4fd8; text-shadow: 4px 4px 0 #9b5cff, 8px 8px 0 #0c0518; }
+    p { color: rgba(253,246,255,.75); }
+    .blink { animation: b 1s steps(2) infinite; color: #ffe93c; font-family: "Press Start 2P", monospace; font-size: .8rem; }
+    @keyframes b { 50% { opacity: 0; } }
+    a { font-family: "Press Start 2P", monospace; font-size: .75rem; color: #0c0518; background: #4ffa7b;
+        border: 3px solid #0c0518; box-shadow: 5px 5px 0 #0c0518; padding: 1rem 1.5rem; text-decoration: none; }
+    a:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 #0c0518; }
+    a + a { background: #00f0ff; }
+    a + a + a { background: #ff8a3c; }
+    nav { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body>
+  <p class="blink">— GAME OVER —</p>
+  <h1>404</h1>
+  <p>This level does not exist. The princess is in another castle.</p>
+  <nav>
+    <a href="/luclissi/">▶ HOME</a>
+    <a href="/luclissi/modern.html">▶ MODERN</a>
+    <a href="/luclissi/flight.html">▶ 3D FLIGHT</a>
+  </nav>
+</body>
+</html>

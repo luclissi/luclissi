@@ -1,0 +1,50 @@
+# Lucca Ecclissi
+
+> Software developer building web, cloud and IoT systems since 2016, working with Node.js, Golang, React, AWS and Flutter for consultancy clients of different sizes.
+
+Lucca Antonio Moreira Ecclissi is a self-taught, full-stack software developer. He works across the full product lifecycle — from digital signature platforms and cloud infrastructure to IoT monitoring and mobile apps — mostly for small and medium-sized companies through Lumminy Ltda., a consultancy he has been with since 2017.
+
+## Profile
+
+- [Portfolio (retro, home)](https://luclissi.github.io/luclissi/): Main portfolio site in retro pixel-art style — about, stack, work experience, projects, education and contact.
+- [Portfolio (modern)](https://luclissi.github.io/luclissi/modern.html): Modern, minimal version of the same portfolio, with FAQ.
+- [Portfolio (3D flight)](https://luclissi.github.io/luclissi/flight.html): Interactive Three.js version — a small bird flies past each project as you scroll.
+- [LinkedIn](https://www.linkedin.com/in/luclissi/): Professional profile and the fastest way to reach out.
+- [GitHub](https://github.com/luclissi/): Code and open-source activity.
+
+## Skills
+
+- Node.js, Golang, ReactJS, Next.js, AWS, Kubernetes, MongoDB, PostgreSQL, Python, Java, Flutter, IoT (C/C++/C#), Solution Architecture, Artificial Intelligence, Cybersecurity.
+- Languages: Portuguese (native), English (intermediate — B2).
+
+## Experience
+
+- Software Developer @ Lumminy Ltda. (2017 — present): Consultancy for small and medium-sized companies. Delivered production systems for digital signatures, news and media, corporate promotions, messaging and industrial IoT.
+- Trainee Developer @ FIEC (2015 — 2016): First professional experience building internal tools — a Java desktop app and a teacher–student communication platform.
+
+## Personal projects (Lucca's own products)
+
+- [Pertin](https://pertin.app.br): Live map of street vendors, food trucks and street markets open nearby, with alerts when a favorite opens. Free, no account. React, Vite, MapLibre, Supabase, Capacitor.
+- [Hipercombo](https://hipercombo.com.br): Neon arcade with about 40 free browser games, daily challenges, rankings and real-time 1v1 duels. Next.js, Three.js, Colyseus, Supabase, Redis.
+
+## Client projects (Lumminy)
+
+- Digital Signature Platform — Next.js, PostgreSQL, Python, AWS.
+- News Portal (Web & Mobile) — Flutter, PayloadCMS, PostgreSQL.
+- Promotions Game Engine — Next.js, ReactJS, PostgreSQL, Vercel.
+- Messaging Platform — Python, Node.js, Golang, NestJS, MongoDB, Kubernetes.
+- IoT — Production Line Monitoring — C/C++, AWS, Next.js, NestJS, RethinkDB.
+- IoT — Packer Monitoring — C/C++, AWS, ReactJS, Docker.
+- Indoor Positioning System — ESP32, Node.js, AWS Lambda, DynamoDB, Step Functions.
+- Vehicle Camera Monitoring — AngularJS, C#, Node.js, MongoDB, Docker.
+
+## Education
+
+- Artificial Intelligence & Cybersecurity Applied to Business — preparaportugal, Portugal (Jun 2026 — Dec 2027).
+- MBA in Solution Architecture — FIAP, Brazil (Sep 2021 — Oct 2022).
+- Analysis and Systems Development — FATEC, Brazil (Jul 2016 — Jul 2019).
+- Computer Technician — FIEC, Brazil (Jul 2014 — Dec 2015).
+
+## Optional
+
+- [AWS Certified Cloud Practitioner](https://aws.amazon.com/certification/certified-cloud-practitioner/): Amazon Web Services, 2021.

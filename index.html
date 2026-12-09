@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucca Ecclissi — Retro Portfolio | Software Developer Player One</title>
+  <meta name="description" content="Retro pixel version of Lucca Ecclissi's portfolio. Software developer with 6+ years of XP in Node.js, Golang, React and AWS. Press start to explore his quest log.">
+  <meta name="author" content="Lucca Antonio Moreira Ecclissi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://luclissi.github.io/luclissi/">
+  <meta name="theme-color" content="#1a0b2e">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luclissi.github.io/luclissi/">
+  <meta property="og:title" content="Lucca Ecclissi — Retro Portfolio">
+  <meta property="og:description" content="Player One: software developer with 6+ years of XP in Node.js, Golang, React and AWS. Press start.">
+  <meta property="og:image" content="https://luclissi.github.io/luclissi/assets/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Lucca Ecclissi — Portfolio">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lucca Ecclissi — Retro Portfolio">
+  <meta name="twitter:description" content="Player One: software developer with 6+ years of XP. Press start.">
+  <meta name="twitter:image" content="https://luclissi.github.io/luclissi/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate icon" href="assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/retro.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Lucca Ecclissi — Retro Portfolio",
+    "url": "https://luclissi.github.io/luclissi/",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Lucca Antonio Moreira Ecclissi",
+      "alternateName": "Lucca Ecclissi",
+      "jobTitle": "Software Developer",
+      "description": "Software developer with more than 6 years of experience building web, cloud and IoT systems using Node.js, Golang, React and AWS.",
+      "sameAs": ["https://www.linkedin.com/in/luclissi/", "https://github.com/luclissi/"],
+      "knowsAbout": ["Node.js", "Golang", "ReactJS", "AWS", "Kubernetes", "MongoDB", "PostgreSQL", "IoT"]
+    }
+  }
+  </script>
+</head>
+<body class="retro">
+
+  <!-- CRT overlay -->
+  <div class="crt" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Boot screen -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <pre class="boot__text" id="bootText"></pre>
+    <button class="boot__start" id="bootStart" type="button" hidden data-i18n="bootStart">▶ PRESS START</button>
+  </div>
+
+  <!-- Top bar -->
+  <header class="bar">
+    <div class="bar__left">
+      <span class="bar__logo">LUCCA.EXE</span>
+      <span class="bar__blink">█</span>
+    </div>
+    <nav class="bar__nav" aria-label="Main navigation">
+      <a href="#player" data-i18n="navPlayer">PLAYER</a>
+      <a href="#stats" data-i18n="navStats">STATS</a>
+      <a href="#quests" data-i18n="navQuests">QUESTS</a>
+      <a href="#items" data-i18n="navItems">ITEMS</a>
+      <a href="#school" data-i18n="navSchool">SCHOOL</a>
+      <a href="#contact" data-i18n="navContact">CONTACT</a>
+    </nav>
+    <div class="bar__right">
+      <button class="bar__lang" id="langToggleRetro" type="button" aria-label="Switch language">PT</button>
+      <button class="bar__sound" id="soundToggle" type="button" aria-pressed="false" title="Toggle 8-bit sounds">🔇 SND OFF</button>
+      <a class="bar__switch bar__switch--flight" href="flight.html" title="Fly through the projects in 3D" data-i18n="switchFlight">✈ 3D</a>
+      <a class="bar__switch" href="modern.html" title="Switch to the modern version" data-i18n="switchModern">◀ MODERN</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / TITLE SCREEN -->
+    <section class="title-screen" id="player" aria-label="Introduction">
+      <div class="title-screen__stars" id="stars" aria-hidden="true"></div>
+      <p class="title-screen__insert blink" data-i18n="insertCoin">— INSERT COIN TO HIRE —</p>
+      <h1 class="title-screen__logo">
+        <span class="rainbow-text" data-text="LUCCA">LUCCA</span>
+        <span class="rainbow-text rainbow-text--2" data-text="ECCLISSI">ECCLISSI</span>
+      </h1>
+      <p class="title-screen__sub" data-i18n="titleSub">★ SOFTWARE DEVELOPER ★</p>
+      <p class="title-screen__type"><span id="typewriter"></span><span class="cursor-block">█</span></p>
+
+      <div class="title-screen__badges">
+        <span class="pixel-badge pixel-badge--pink bob" id="xpBadge" data-i18n="xpBadge">6+ YRS XP</span>
+      </div>
+
+      <div class="title-screen__cta">
+        <a href="#quests" class="pixel-btn pixel-btn--green" data-i18n="ctaQuestLog">▶ START QUEST LOG</a>
+        <a href="#contact" class="pixel-btn pixel-btn--pink" data-i18n="ctaContact">✉ CONTACT ME</a>
+      </div>
+
+      <div class="title-screen__hint">
+        <p data-i18n="konamiHint">↑↑↓↓←→←→BA — try it ;)</p>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="retro-marquee" aria-hidden="true">
+      <div class="retro-marquee__track">
+        <span>NODEJS ★ GOLANG ★ REACTJS ★ AWS ★ KUBERNETES ★ MONGODB ★ POSTGRESQL ★ PYTHON ★ IOT ★ NEXT.JS ★&nbsp;</span>
+        <span>NODEJS ★ GOLANG ★ REACTJS ★ AWS ★ KUBERNETES ★ MONGODB ★ POSTGRESQL ★ PYTHON ★ IOT ★ NEXT.JS ★&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ABOUT / PLAYER CARD -->
+    <section class="rsection" aria-labelledby="about-title">
+      <div class="win" id="aboutWin">
+        <div class="win__bar win__bar--pink">
+          <span class="win__title" id="about-title">PLAYER_PROFILE.TXT</span>
+          <span class="win__btns"><i>_</i><i>□</i><i>×</i></span>
+        </div>
+        <div class="win__body">
+          <div class="player-card">
+            <div class="player-card__avatar" aria-hidden="true">
+              <pre class="pixel-face">
+ ▄▄▄▄▄▄▄▄
+█ ▄▄  ▄▄ █
+█ ██  ██ █
+█        █
+█  ▀▄▄▀  █
+ ▀▀▀▀▀▀▀▀</pre>
+              <span class="player-card__lvl" id="lvlBadge" data-i18n="lvlBadge">LVL 6+</span>
+            </div>
+            <div class="player-card__info">
+              <p>&gt; <span data-i18n="labelName">NAME:</span> <strong>LUCCA ANTONIO MOREIRA ECCLISSI</strong></p>
+              <p>&gt; <span data-i18n="labelClass">CLASS:</span> <strong data-i18n="classDev">SOFTWARE DEVELOPER</strong></p>
+              <p class="player-card__bio" id="playerBio" data-i18n="playerBio">
+                I am a professional who always seeks to improve my knowledge and contribute to
+                the creation of new products and company processes. More than 6 years of
+                experience developing systems using different languages, always focusing on the
+                best way to solve the customer's problem.
+              </p>
+              <div class="player-card__perks" aria-label="Strengths and skills">
+                <span data-i18n="perk1">PROBLEM-SOLVER</span><span data-i18n="perk2">TEAM WORKER</span><span data-i18n="perk3">SELF-TAUGHT</span>
+                <span data-i18n="perk4">FAST LEARNER</span><span data-i18n="perk5">COMMUNICATIVE</span><span data-i18n="perk6">EMPATHETIC</span><span data-i18n="perk7">RESILIENT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS / SKILLS -->
+    <section class="rsection" id="stats" aria-labelledby="stats-title">
+      <h2 class="rsection__title" id="stats-title"><span class="rsection__deco">◆◆</span> <span data-i18n="statsTitle">SKILL STATS</span> <span class="rsection__deco">◆◆</span></h2>
+      <div class="win">
+        <div class="win__bar win__bar--cyan">
+          <span class="win__title">CHARACTER_STATS.SYS</span>
+          <span class="win__btns"><i>_</i><i>□</i><i>×</i></span>
+        </div>
+        <div class="win__body">
+          <ul class="xp-list">
+            <li class="xp"><span class="xp__name">NODEJS</span><span class="xp__bar"><i style="--xp:100%"></i></span><span class="xp__lvl" data-i18n="xp7">7 YRS</span></li>
+            <li class="xp"><span class="xp__name">REACTJS</span><span class="xp__bar"><i style="--xp:86%"></i></span><span class="xp__lvl" data-i18n="xp6">6 YRS</span></li>
+            <li class="xp"><span class="xp__name">AWS</span><span class="xp__bar"><i style="--xp:86%"></i></span><span class="xp__lvl" data-i18n="xp6">6 YRS</span></li>
+            <li class="xp"><span class="xp__name">GOLANG</span><span class="xp__bar"><i style="--xp:71%"></i></span><span class="xp__lvl" data-i18n="xp5">5 YRS</span></li>
+            <li class="xp"><span class="xp__name">MONGODB</span><span class="xp__bar"><i style="--xp:57%"></i></span><span class="xp__lvl" data-i18n="xp4">4 YRS</span></li>
+            <li class="xp"><span class="xp__name">KUBERNETES</span><span class="xp__bar"><i style="--xp:29%"></i></span><span class="xp__lvl" data-i18n="xp2">2 YRS</span></li>
+            <li class="xp"><span class="xp__name">JAVA</span><span class="xp__bar"><i style="--xp:21%"></i></span><span class="xp__lvl" data-i18n="xp1_5">1.5 YRS</span></li>
+            <li class="xp"><span class="xp__name">FLUTTER</span><span class="xp__bar"><i style="--xp:14%"></i></span><span class="xp__lvl" data-i18n="xp1">1 YR</span></li>
+            <li class="xp"><span class="xp__name">POSTGRESQL</span><span class="xp__bar"><i style="--xp:14%"></i></span><span class="xp__lvl" data-i18n="xp1">1 YR</span></li>
+            <li class="xp"><span class="xp__name">C/C++/C#</span><span class="xp__bar"><i style="--xp:7%"></i></span><span class="xp__lvl" data-i18n="xp6mo">6 MO</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEST LOG / EXPERIENCE + PROJECTS -->
+    <section class="rsection" id="quests" aria-labelledby="quests-title">
+      <h2 class="rsection__title" id="quests-title"><span class="rsection__deco">◆◆</span> <span data-i18n="questLogTitle">QUEST LOG</span> <span class="rsection__deco">◆◆</span></h2>
+
+      <!-- Indie guild: personal projects -->
+      <div class="guild">
+        <div class="guild__head">
+          <span class="guild__flag guild__flag--pink" data-i18n="indieQuest">INDIE QUEST · CO-OP MODE</span>
+          <h3 class="guild__name" data-i18n="guildIndieName">PERSONAL PROJECTS — MY OWN PRODUCTS</h3>
+          <p class="guild__meta" data-i18n="guildIndieMeta">SIDE PROJECTS ★ ONLINE NOW ★ BRAZIL</p>
+        </div>
+        <div class="quest-grid quest-grid--2">
+          <article class="quest quest--orange">
+            <header><span class="quest__status quest__status--live" data-i18n="online">● ONLINE</span><h4>PERTIN</h4></header>
+            <p data-i18n="questPertinDesc">Live map of street vendors, food trucks and street markets open near you right now — get an alert when a favorite opens. Free, no account, nothing to download.</p>
+            <footer><span>REACT</span><span>VITE</span><span>MAPLIBRE</span><span>SUPABASE</span><span>CAPACITOR</span></footer>
+            <a class="quest__link" href="https://pertin.app.br" target="_blank" rel="noopener" data-i18n="questVisit">▶ VISIT PERTIN.APP.BR</a>
+          </article>
+          <article class="quest quest--pink">
+            <header><span class="quest__status quest__status--live" data-i18n="online">● ONLINE</span><h4>HIPERCOMBO</h4></header>
+            <p data-i18n="questHiperDesc">Neon arcade with ~40 free browser games, daily challenges, rankings and real-time 1v1 duels. No signup, no install. Plus the studio's own mobile games.</p>
+            <footer><span>NEXTJS</span><span>THREEJS</span><span>COLYSEUS</span><span>SUPABASE</span><span>REDIS</span></footer>
+            <a class="quest__link" href="https://hipercombo.com.br" target="_blank" rel="noopener" data-i18n="questPlay">▶ PLAY AT HIPERCOMBO.COM.BR</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Guild 1 -->
+      <div class="guild">
+        <div class="guild__head">
+          <span class="guild__flag guild__flag--green" data-i18n="mainQuest">MAIN QUEST</span>
+          <h3 class="guild__name" data-i18n="guild1Name">SOFTWARE DEVELOPER @ LUMMINY LTDA.</h3>
+          <p class="guild__meta" data-i18n="guild1Meta">2017 — PRESENT ★ CONSULTANCY FOR SMALL AND MEDIUM-SIZED COMPANIES ★ BRAZIL</p>
+        </div>
+        <div class="quest-grid">
+          <article class="quest quest--pink">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest1Title">DIGITAL SIGNATURE PLATFORM</h4></header>
+            <p data-i18n="quest1Desc">Batch digital-certificate signing + electronic signature workflows with email &amp; WhatsApp messaging.</p>
+            <footer><span>NEXTJS</span><span>POSTGRES</span><span>PYTHON</span><span>AWS</span></footer>
+          </article>
+          <article class="quest quest--cyan">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest2Title">NEWS PORTAL — WEB &amp; MOBILE</h4></header>
+            <p data-i18n="quest2Desc">Web + mobile news portal with magazines, videos and other content. Built with Flutter and a PayloadCMS backend on Postgres.</p>
+            <footer><span>FLUTTER</span><span>PAYLOADCMS</span><span>POSTGRES</span></footer>
+          </article>
+          <article class="quest quest--yellow">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest3Title">PROMOTIONS GAME ENGINE</h4></header>
+            <p data-i18n="quest3Desc">Web platform with playable games so companies can run promo campaigns.</p>
+            <footer><span>NEXTJS</span><span>REACT</span><span>POSTGRES</span><span>VERCEL</span></footer>
+          </article>
+          <article class="quest quest--green">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest4Title">MESSAGING PLATFORM</h4></header>
+            <p data-i18n="quest4Desc">Messaging solution on AWS with a workflow engine inside a Kubernetes cluster.</p>
+            <footer><span>PYTHON</span><span>NODEJS</span><span>GOLANG</span><span>K8S</span><span>MONGODB</span></footer>
+          </article>
+          <article class="quest quest--purple">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest5Title">IOT — PRODUCTION LINE MONITOR</h4></header>
+            <p data-i18n="quest5Desc">MVP monitoring a cable production line in real time, from embedded firmware to cloud dashboard.</p>
+            <footer><span>C/C++</span><span>AWS</span><span>NESTJS</span><span>RETHINKDB</span></footer>
+          </article>
+          <article class="quest quest--orange">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest6Title">IOT — PACKER MONITOR</h4></header>
+            <p data-i18n="quest6Desc">MVP to track and monitor the usage of an industrial packer.</p>
+            <footer><span>C/C++</span><span>AWS</span><span>REACT</span><span>DOCKER</span></footer>
+          </article>
+          <article class="quest quest--pink">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest7Title">INDOOR POSITIONING SYSTEM</h4></header>
+            <p data-i18n="quest7Desc">IoT + machine learning to detect employees inside risk areas, with ESP32 devices and a serverless AWS backend.</p>
+            <footer><span>ESP32</span><span>LAMBDA</span><span>DYNAMODB</span><span>STEP FN</span></footer>
+          </article>
+          <article class="quest quest--cyan">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4 data-i18n="quest8Title">VEHICLE CAMERA MONITORING</h4></header>
+            <p data-i18n="quest8Desc">Support and new features for a platform that tracks and manages video from cameras installed on buses.</p>
+            <footer><span>ANGULARJS</span><span>C#</span><span>NODEJS</span><span>MONGODB</span></footer>
+          </article>
+        </div>
+      </div>
+
+      <!-- Guild 2 -->
+      <div class="guild">
+        <div class="guild__head">
+          <span class="guild__flag guild__flag--blue" data-i18n="sideQuest">SIDE QUEST · ORIGIN STORY</span>
+          <h3 class="guild__name" data-i18n="guild2Name">TRAINEE @ FIEC</h3>
+          <p class="guild__meta" data-i18n="guild2Meta">2015 — 2016 ★ FUNDAÇÃO INDAIATUBANA DE EDUCAÇÃO E CULTURA ★ VOCATIONAL SCHOOL ★ BRAZIL</p>
+        </div>
+        <div class="quest-grid quest-grid--2">
+          <article class="quest quest--yellow">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4>CONTTOOLS</h4></header>
+            <p data-i18n="quest9Desc">Java desktop app to control the use of tools by mechatronics students, talking to a MySQL database.</p>
+            <footer><span>JAVA</span><span>MYSQL</span></footer>
+          </article>
+          <article class="quest quest--green">
+            <header><span class="quest__status quest__status--done" data-i18n="cleared">✔ CLEARED</span><h4>MYCLASS</h4></header>
+            <p data-i18n="quest10Desc">Platform connecting teachers and students — JSF backend and Android app.</p>
+            <footer><span>IONIC</span><span>JSF</span><span>MYSQL</span><span>ANDROID</span></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITEMS / CERTIFICATIONS -->
+    <section class="rsection" id="items" aria-labelledby="items-title">
+      <h2 class="rsection__title" id="items-title"><span class="rsection__deco">◆◆</span> <span data-i18n="inventoryTitle">INVENTORY</span> <span class="rsection__deco">◆◆</span></h2>
+      <div class="inventory">
+        <div class="item item--gold" tabindex="0">
+          <span class="item__icon">🏆</span>
+          <h3>AWS CERTIFIED CLOUD PRACTITIONER</h3>
+          <p>AMAZON WEB SERVICES · 2021</p>
+        </div>
+        <div class="item item--silver" tabindex="0">
+          <span class="item__icon">📜</span>
+          <h3 data-i18n="itemEnglish">INTERMEDIATE ENGLISH (B2)</h3>
+          <p>UPTIME · 2019</p>
+        </div>
+        <div class="item item--silver" tabindex="0">
+          <span class="item__icon">🔧</span>
+          <h3>IT ESSENTIALS 5.0</h3>
+          <p>CISCO NETWORKING ACADEMY · 2016</p>
+        </div>
+        <div class="item item--bronze" tabindex="0">
+          <span class="item__icon">🌐</span>
+          <h3>CISCO GET CONNECTED</h3>
+          <p>CISCO NETWORKING ACADEMY · 2015</p>
+        </div>
+      </div>
+      <p class="inventory__langs" data-i18n="inventoryLangs">LANGUAGES UNLOCKED: PORTUGUESE (NATIVE) ★ ENGLISH (B2)</p>
+    </section>
+
+    <!-- SCHOOL / EDUCATION -->
+    <section class="rsection" id="school" aria-labelledby="school-title">
+      <h2 class="rsection__title" id="school-title"><span class="rsection__deco">◆◆</span> <span data-i18n="schoolTitle">TRAINING GROUNDS</span> <span class="rsection__deco">◆◆</span></h2>
+      <div class="win">
+        <div class="win__bar win__bar--green">
+          <span class="win__title">EDUCATION_LOG.DAT</span>
+          <span class="win__btns"><i>_</i><i>□</i><i>×</i></span>
+        </div>
+        <div class="win__body">
+          <ol class="edu-log" reversed>
+            <li class="edu-log__item edu-log__item--next">
+              <span class="edu-log__flag blink" data-i18n="newGamePlus">NEW GAME+ · LOADING…</span>
+              <span class="edu-log__years">JUN 2026 — DEC 2027</span>
+              <h3 data-i18n="school1Course">ARTIFICIAL INTELLIGENCE &amp; CYBERSECURITY APPLIED TO BUSINESS</h3>
+              <p>PREPARAPORTUGAL ★ PORTUGAL</p>
+            </li>
+            <li class="edu-log__item">
+              <span class="edu-log__years">SEP 2021 — OCT 2022</span>
+              <h3 data-i18n="school2Course">MBA IN SOLUTION ARCHITECTURE</h3>
+              <p data-i18n="school2Where">FIAP ★ BRAZIL</p>
+            </li>
+            <li class="edu-log__item">
+              <span class="edu-log__years">JUL 2016 — JUL 2019</span>
+              <h3 data-i18n="school3Course">ANALYSIS AND SYSTEMS DEVELOPMENT</h3>
+              <p data-i18n="school3Where">FATEC ★ BRAZIL</p>
+            </li>
+            <li class="edu-log__item">
+              <span class="edu-log__years">JUL 2014 — DEC 2015</span>
+              <h3 data-i18n="school4Course">COMPUTER TECHNICIAN</h3>
+              <p data-i18n="school4Where">FIEC ★ BRAZIL</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="rsection contact-arcade" id="contact" aria-labelledby="contact-title">
+      <div class="contact-arcade__frame">
+        <h2 class="contact-arcade__title" id="contact-title" data-i18n="gameOver">GAME OVER?</h2>
+        <p class="contact-arcade__sub blink" data-i18n="notGameOver">NO! THIS IS JUST THE BEGINNING…</p>
+        <p class="contact-arcade__text" data-i18n="recruiterDetected">RECRUITER DETECTED. CHOOSE YOUR WEAPON TO CONTINUE:</p>
+        <div class="contact-arcade__btns">
+          <a class="pixel-btn pixel-btn--cyan pixel-btn--xl" href="https://www.linkedin.com/in/luclissi/" target="_blank" rel="noopener" data-i18n="btnLinkedin">
+            ▶ 1P — LINKEDIN
+          </a>
+          <a class="pixel-btn pixel-btn--pink pixel-btn--xl" href="https://github.com/luclissi/" target="_blank" rel="noopener" data-i18n="btnGithub">
+            ▶ 2P — GITHUB
+          </a>
+        </div>
+        <div class="contact-arcade__score">
+          <span id="hiScore" data-i18n="hiScore">HI-SCORE: 6+ YEARS</span>
+          <span data-i18n="credits">CREDITS: ∞</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rfooter">
+    <p>© <span id="yearRetro">2026</span> LUCCA ECCLISSI ★ <span data-i18n="footerTagline">MADE WITH ❤ AND PIXELS</span></p>
+    <nav class="rfooter__links" aria-label="Footer links">
+      <a href="https://github.com/luclissi/" target="_blank" rel="noopener">GITHUB</a>
+      <a href="https://www.linkedin.com/in/luclissi/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="flight.html" data-i18n="footerFlightLink">TAKE THE 3D FLIGHT →</a>
+      <a href="modern.html" data-i18n="footerModernLink">TOO MUCH NEON? SWITCH TO MODERN →</a>
+    </nav>
+  </footer>
+
+  <script src="js/retro.js"></script>
+</body>
+</html>
